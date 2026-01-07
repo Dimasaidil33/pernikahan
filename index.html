@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Ghifari & Angel</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .font-wedding { font-family: 'Great Vibes', cursive; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Montserrat', sans-serif; }
+        html { scroll-behavior: smooth; }
+        
+        body.no-scroll { overflow: hidden; }
+
+        /* Animasi Partikel */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-spin-slow { animation: spin 8s linear infinite; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-fade-in { animation: fadeIn 1s ease-out; }
+
+        /* Welcome Screen Animation */
+        #welcome-screen {
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
+        }
+        .fade-out {
+            transform: scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .glass-dark {
+            background: rgba(30, 30, 30, 0.75);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #d4a574 0%, #e6c79c 50%, #d4a574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #d4a574; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b8935e; }
+
+        /* Ornament Decoration */
+        .ornament {
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* Countdown Timer */
+        .countdown-item {
+            position: relative;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1) 0%, rgba(230, 199, 156, 0.1) 100%);
+            border: 2px solid rgba(212, 165, 116, 0.3);
+        }
+
+        /* Image Hover Effect */
+        .image-zoom {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .image-zoom:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        /* Particle Background */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.4) 0%, transparent 70%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-body bg-gradient-to-br from-stone-50 via-amber-50/30 to-stone-50 text-stone-800 no-scroll overflow-x-hidden">
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="fixed inset-0 z-[100] flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-amber-900 via-stone-900 to-amber-950">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-30 mix-blend-overlay">
+        </div>
+        
+        <!-- Floating Particles -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="particle w-2 h-2 top-[20%] left-[10%] animate-float" style="animation-delay: 0s"></div>
+            <div class="particle w-3 h-3 top-[60%] left-[80%] animate-float" style="animation-delay: 1s"></div>
+            <div class="particle w-2 h-2 top-[40%] right-[15%] animate-float" style="animation-delay: 2s"></div>
+            <div class="particle w-4 h-4 bottom-[30%] left-[20%] animate-float" style="animation-delay: 1.5s"></div>
+        </div>
+
+        <div class="z-10 text-center text-white px-6 max-w-2xl animate-fade-in">
+            <div class="mb-8">
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-300 to-transparent mx-auto mb-6"></div>
+                <p class="tracking-[0.4em] text-xs md:text-sm uppercase text-amber-200/80 font-light">The Wedding of</p>
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-300 to-transparent mx-auto mt-6"></div>
+            </div>
+            
+            <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-wedding mb-4 text-amber-100 leading-tight">
+                Ghifari <span class="text-amber-300">&</span> Angel
+            </h1>
+            
+            <p class="text-amber-200/70 mb-12 text-sm md:text-base tracking-widest font-light">19 • 01 • 2026</p>
+            
+            <button onclick="openInvitation()" class="group relative bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-white px-8 md:px-12 py-4 md:py-5 rounded-full transition-all duration-500 transform hover:scale-105 shadow-2xl font-semibold tracking-widest text-sm md:text-base overflow-hidden">
+                <span class="relative z-10 flex items-center justify-center">
+                    <i class="fas fa-envelope-open-text mr-3"></i> 
+                    BUKA UNDANGAN
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-r from-amber-400 to-amber-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Music Control -->
+    <div id="music-box" class="fixed bottom-6 right-6 z-50 hidden">
+        <button id="musicControl" class="group relative bg-gradient-to-br from-amber-600 to-amber-700 text-white w-14 h-14 md:w-16 md:h-16 rounded-full shadow-2xl flex items-center justify-center border-2 border-white/30 hover:scale-110 transition-all duration-300">
+            <i id="musicIcon" class="fas fa-music text-lg md:text-xl"></i>
+            <div class="absolute inset-0 rounded-full bg-amber-400 opacity-0 group-hover:opacity-20 transition-opacity"></div>
+        </button>
+        <audio id="weddingMusic" loop>
+            <source src="Coldplay - Fix You (Official Video).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <main class="relative">
+        <!-- Hero Section with Parallax -->
+        <section class="relative h-screen flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover scale-110">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60"></div>
+            </div>
+            
+            <!-- Ornamental Corners -->
+            <svg class="ornament top-0 left-0 w-32 md:w-48" viewBox="0 0 100 100" fill="white">
+                <path d="M0,0 Q50,50 100,0 L100,100 L0,100 Z" opacity="0.1"/>
+            </svg>
+            <svg class="ornament bottom-0 right-0 w-32 md:w-48 rotate-180" viewBox="0 0 100 100" fill="white">
+                <path d="M0,0 Q50,50 100,0 L100,100 L0,100 Z" opacity="0.1"/>
+            </svg>
+
+            <div class="z-10 text-center text-white px-4" data-aos="zoom-out" data-aos-duration="1500">
+                <div class="glass-dark rounded-3xl px-8 md:px-16 py-12 md:py-16 max-w-3xl mx-auto">
+                    <p class="text-sm md:text-base tracking-[0.5em] mb-6 uppercase text-amber-200 font-light">Save The Date</p>
+                    <div class="w-20 h-px bg-gradient-to-r from-transparent via-amber-300 to-transparent mx-auto mb-8"></div>
+                    
+                    <h1 class="text-7xl sm:text-8xl md:text-9xl font-wedding mb-6 gradient-text leading-tight">
+                        G & A
+                    </h1>
+                    
+                    <div class="w-20 h-px bg-gradient-to-r from-transparent via-amber-300 to-transparent mx-auto mb-8"></div>
+                    <p class="text-lg md:text-2xl tracking-[0.3em] font-serif text-amber-100">19 • JANUARI • 2026</p>
+                </div>
+            </div>
+
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-white text-2xl opacity-60"></i>
+            </div>
+        </section>
+
+        <!-- Opening Section -->
+        <section class="py-16 md:py-24 px-4 md:px-6 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-5">
+                <div class="absolute top-20 left-10 w-64 h-64 bg-amber-300 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-20 right-10 w-96 h-96 bg-amber-400 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <div data-aos="fade-up" data-aos-duration="1000">
+                    <h2 class="text-4xl md:text-6xl font-wedding gradient-text mb-8">Bismillahirrahmanirrahim</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mb-8"></div>
+                    
+                    <p class="text-base md:text-lg leading-relaxed text-stone-600 mb-6 font-serif italic max-w-2xl mx-auto">
+                        Assalamu'alaikum Warahmatullahi Wabarakatuh
+                    </p>
+                    
+                    <div class="glass rounded-2xl md:rounded-3xl p-6 md:p-10 shadow-xl max-w-2xl mx-auto">
+                        <p class="text-sm md:text-base leading-relaxed text-stone-700 italic font-light">
+                            "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."
+                        </p>
+                        <p class="mt-4 text-amber-700 font-semibold text-sm md:text-base">(QS. Ar-Rum: 21)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Couple Section -->
+        <section class="py-16 md:py-24 px-4 md:px-6 bg-gradient-to-b from-white to-amber-50/30">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12 md:mb-20" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-6xl font-wedding gradient-text mb-4">Mempelai</h2>
+                    <p class="text-stone-600 text-sm md:text-base">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada acara pernikahan kami</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+                    <!-- Groom -->
+                    <div data-aos="fade-right" data-aos-duration="1000" class="text-center md:text-right">
+                        <div class="relative inline-block mb-6 md:mb-8 group">
+                            <div class="absolute -inset-4 bg-gradient-to-br from-amber-300 to-amber-500 rounded-full opacity-20 blur-2xl group-hover:opacity-30 transition-opacity"></div>
+                            <div class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 mx-auto">
+                                <div class="absolute inset-0 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full animate-spin-slow"></div>
+                                <img src="img/gipgip.png" class="absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)] rounded-full object-cover shadow-2xl border-4 border-white">
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-4xl md:text-5xl font-wedding gradient-text mb-3">Ghifari</h3>
+                        <p class="text-stone-600 font-semibold mb-2 text-sm md:text-base">Putra dari</p>
+                        <p class="text-stone-500 text-sm md:text-base">Bapak Nama Ayah</p>
+                        <p class="text-stone-500 text-sm md:text-base mb-4">&</p>
+                        <p class="text-stone-500 text-sm md:text-base">Ibu Nama Ibu</p>
+                        
+                        <div class="mt-6 flex justify-center md:justify-end gap-3">
+                            <a href="#" class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Heart Divider -->
+                    <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 z-10" data-aos="zoom-in" data-aos-delay="500">
+                        <div class="w-20 h-20 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white text-3xl shadow-2xl border-4 border-white">
+                            <i class="fas fa-heart animate-pulse"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bride -->
+                    <div data-aos="fade-left" data-aos-duration="1000" class="text-center md:text-left">
+                        <div class="relative inline-block mb-6 md:mb-8 group">
+                            <div class="absolute -inset-4 bg-gradient-to-br from-amber-300 to-amber-500 rounded-full opacity-20 blur-2xl group-hover:opacity-30 transition-opacity"></div>
+                            <div class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 mx-auto">
+                                <div class="absolute inset-0 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full animate-spin-slow" style="animation-direction: reverse;"></div>
+                                <img src="img/angel.png" class="absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)] rounded-full object-cover shadow-2xl border-4 border-white">
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-4xl md:text-5xl font-wedding gradient-text mb-3">Angel</h3>
+                        <p class="text-stone-600 font-semibold mb-2 text-sm md:text-base">Putri dari</p>
+                        <p class="text-stone-500 text-sm md:text-base">Bapak Nama Ayah</p>
+                        <p class="text-stone-500 text-sm md:text-base mb-4">&</p>
+                        <p class="text-stone-500 text-sm md:text-base">Ibu Nama Ibu</p>
+                        
+                        <div class="mt-6 flex justify-center md:justify-start gap-3">
+                            <a href="#" class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Heart Divider -->
+                <div class="flex md:hidden justify-center my-8" data-aos="zoom-in">
+                    <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white text-2xl shadow-2xl border-4 border-white">
+                        <i class="fas fa-heart animate-pulse"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Details Section -->
+        <section class="relative py-16 md:py-24 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-amber-50/30 to-white"></div>
+            <div class="absolute top-0 left-0 w-64 h-64 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-amber-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+            <div class="max-w-6xl mx-auto px-4 md:px-6 relative z-10">
+                <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-6xl font-wedding gradient-text mb-4">Waktu & Tempat</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto"></div>
+                </div>
+                
+                <!-- Event Cards -->
+                <div class="grid md:grid-cols-2 gap-6 md:gap-10 mb-12 md:mb-16">
+                    <!-- Akad Card -->
+                    <div class="group" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="glass rounded-3xl md:rounded-[2rem] p-1 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-3xl">
+                            <div class="bg-gradient-to-br from-amber-50 to-white rounded-[calc(1.5rem-4px)] md:rounded-[calc(2rem-4px)] p-6 md:p-10 text-center border-2 border-amber-100">
+                                <div class="relative w-20 h-20 md:w-24 md:h-24 mx-auto mb-6">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full animate-pulse opacity-20"></div>
+                                    <div class="relative w-full h-full bg-gradient-to-br from-amber-500 to-amber-700 rounded-full flex items-center justify-center text-white shadow-xl">
+                                        <i class="fas fa-mosque text-3xl md:text-4xl"></i>
+                                    </div>
+                                </div>
+                                
+                                <h3 class="text-3xl md:text-4xl font-wedding gradient-text mb-6">Akad Nikah</h3>
+                                
+                                <div class="space-y-4 text-stone-700">
+                                    <div class="glass rounded-2xl p-4">
+                                        <p class="font-bold text-base md:text-lg text-amber-800 mb-2">
+                                            <i class="far fa-calendar-check mr-2"></i> Sabtu
+                                        </p>
+                                        <p class="text-2xl md:text-3xl font-serif font-bold text-amber-900">19 Januari 2026</p>
+                                    </div>
+                                    
+                                    <div class="glass rounded-2xl p-4">
+                                        <p class="font-semibold text-amber-800 mb-1">
+                                            <i class="far fa-clock mr-2"></i> Pukul
+                                        </p>
+                                        <p class="text-xl md:text-2xl font-bold">08.00 - 10.00 WIB</p>
+                                    </div>
+                                    
+                                    <div class="pt-4 border-t-2 border-amber-100">
+                                        <i class="fas fa-map-marker-alt text-amber-600 text-xl mb-3"></i>
+                                        <p class="font-bold text-lg md:text-xl text-amber-900 mb-2">Masjid Agung Al-Barkah</p>
+                                        <p class="text-sm md:text-base text-stone-600">Jl. Veteran No. 1, Jakarta</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reception Card -->
+                    <div class="group" data-aos="fade-left" data-aos-duration="1000">
+                        <div class="glass rounded-3xl md:rounded-[2rem] p-1 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-3xl">
+                            <div class="bg-gradient-to-br from-amber-50 to-white rounded-[calc(1.5rem-4px)] md:rounded-[calc(2rem-4px)] p-6 md:p-10 text-center border-2 border-amber-100">
+                                <div class="relative w-20 h-20 md:w-24 md:h-24 mx-auto mb-6">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full animate-pulse opacity-20"></div>
+                                    <div class="relative w-full h-full bg-gradient-to-br from-amber-500 to-amber-700 rounded-full flex items-center justify-center text-white shadow-xl">
+                                        <i class="fas fa-glass-cheers text-3xl md:text-4xl"></i>
+                                    </div>
+                                </div>
+                                
+                                <h3 class="text-3xl md:text-4xl font-wedding gradient-text mb-6">Resepsi</h3>
+                                
+                                <div class="space-y-4 text-stone-700">
+                                    <div class="glass rounded-2xl p-4">
+                                        <p class="font-bold text-base md:text-lg text-amber-800 mb-2">
+                                            <i class="far fa-calendar-check mr-2"></i> Sabtu
+                                        </p>
+                                        <p class="text-2xl md:text-3xl font-serif font-bold text-amber-900">19 Januari 2026</p>
+                                    </div>
+                                    
+                                    <div class="glass rounded-2xl p-4">
+                                        <p class="font-semibold text-amber-800 mb-1">
+                                            <i class="far fa-clock mr-2"></i> Pukul
+                                        </p>
+                                        <p class="text-xl md:text-2xl font-bold">11.00 - Selesai WIB</p>
+                                    </div>
+                                    
+                                    <div class="pt-4 border-t-2 border-amber-100">
+                                        <i class="fas fa-map-marker-alt text-amber-600 text-xl mb-3"></i>
+                                        <p class="font-bold text-lg md:text-xl text-amber-900 mb-2">Grand Ballroom Mulia</p>
+                                        <p class="text-sm md:text-base text-stone-600">Jl. Asia Afrika, Senayan, Jakarta</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Section -->
+                <div class="max-w-4xl mx-auto" data-aos="zoom-in" data-aos-duration="1000">
+                    <div class="glass rounded-3xl md:rounded-[2.5rem] p-3 md:p-4 shadow-2xl">
+                        <div class="relative rounded-[1.75rem] md:rounded-[2rem] overflow-hidden shadow-inner">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126906.8480430635!2d106.71967735398516!3d-6.223030245053154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e4663f7331%3A0x6334a66a1532470c!2sJakarta%20Pusat%2C%20Kota%20Jakarta%20Pusat%2C%20Daerah%20Khusus%20Ibukota%20Jakarta!5e0!3m2!1sid!2sid!4v1700000000000" 
+                                class="w-full h-64 md:h-96 border-0" 
+                                allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+                        <div class="text-center py-6 md:py-8 px-4">
+                            <a href="https://goo.gl/maps/jakarta" target="_blank" class="inline-flex items-center bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white px-8 md:px-12 py-3 md:py-4 rounded-full font-bold transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 tracking-wider text-sm md:text-base">
+                                <i class="fas fa-map-marked-alt mr-3 text-lg"></i> Buka Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="py-16 md:py-24 px-4 md:px-6 bg-gradient-to-b from-white to-amber-50/30 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-5">
+                <div class="absolute top-10 right-10 w-72 h-72 bg-amber-400 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 left-10 w-72 h-72 bg-amber-300 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-6xl font-wedding gradient-text mb-4">Galeri Momen</h2>
+                    <p class="text-stone-600 text-sm md:text-base">Cerita cinta kami dalam setiap bingkai</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="group overflow-hidden rounded-2xl md:rounded-3xl shadow-xl h-72 md:h-80 relative" data-aos="zoom-in" data-aos-duration="800">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                        <img src="img/IMG_2316.png" class="w-full h-full object-cover image-zoom">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-20">
+                            <p class="text-sm md:text-base font-semibold">Momen Pertama</p>
+                        </div>
+                    </div>
+
+                    <div class="group overflow-hidden rounded-2xl md:rounded-3xl shadow-xl h-72 md:h-80 relative" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                        <img src="img/IMG_2319.png" class="w-full h-full object-cover image-zoom">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-20">
+                            <p class="text-sm md:text-base font-semibold">Kebersamaan</p>
+                        </div>
+                    </div>
+
+                    <div class="group overflow-hidden rounded-2xl md:rounded-3xl shadow-xl h-72 md:h-80 relative" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                        <img src="img/IMG_2317.png" class="w-full h-full object-cover image-zoom">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-20">
+                            <p class="text-sm md:text-base font-semibold">Kasih Sayang</p>
+                        </div>
+                    </div>
+
+                    <div class="group overflow-hidden rounded-2xl md:rounded-3xl shadow-xl h-72 md:h-80 relative" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                        <img src="img/IMG_2318.png" class="w-full h-full object-cover image-zoom">
+                        <div class="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-20">
+                            <p class="text-sm md:text-base font-semibold">Bahagia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section class="py-16 md:py-24 px-4 md:px-6 relative">
+            <div class="absolute inset-0 bg-gradient-to-br from-amber-900 via-stone-900 to-amber-950">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-20 mix-blend-overlay">
+            </div>
+
+            <div class="max-w-5xl mx-auto text-center relative z-10">
+                <div data-aos="fade-up">
+                    <h2 class="text-4xl md:text-6xl font-wedding text-amber-200 mb-8">Hitung Mundur Hari Bahagia</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-12"></div>
+                </div>
+
+                <div id="countdown" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="countdown-item rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-sm">
+                        <div class="text-4xl md:text-6xl font-bold text-amber-300 mb-2" id="days">00</div>
+                        <div class="text-xs md:text-sm text-amber-200/80 uppercase tracking-widest font-light">Hari</div>
+                    </div>
+                    <div class="countdown-item rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-sm">
+                        <div class="text-4xl md:text-6xl font-bold text-amber-300 mb-2" id="hours">00</div>
+                        <div class="text-xs md:text-sm text-amber-200/80 uppercase tracking-widest font-light">Jam</div>
+                    </div>
+                    <div class="countdown-item rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-sm">
+                        <div class="text-4xl md:text-6xl font-bold text-amber-300 mb-2" id="minutes">00</div>
+                        <div class="text-xs md:text-sm text-amber-200/80 uppercase tracking-widest font-light">Menit</div>
+                    </div>
+                    <div class="countdown-item rounded-2xl md:rounded-3xl p-6 md:p-8 backdrop-blur-sm">
+                        <div class="text-4xl md:text-6xl font-bold text-amber-300 mb-2" id="seconds">00</div>
+                        <div class="text-xs md:text-sm text-amber-200/80 uppercase tracking-widest font-light">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP Section -->
+        <section class="py-16 md:py-24 px-4 md:px-6 bg-gradient-to-b from-amber-50/30 to-white">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-6xl font-wedding gradient-text mb-4">Konfirmasi Kehadiran</h2>
+                    <p class="text-stone-600 text-sm md:text-base mb-2">Mohon konfirmasi kehadiran Anda</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto"></div>
+                </div>
+
+                <div class="glass rounded-3xl md:rounded-[2.5rem] p-6 md:p-10 shadow-2xl" data-aos="zoom-in">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-stone-700 font-semibold mb-3 text-sm md:text-base">Nama Lengkap</label>
+                            <input type="text" placeholder="Masukkan nama Anda" class="w-full px-6 py-4 rounded-2xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none transition-colors bg-white/50 text-sm md:text-base">
+                        </div>
+
+                        <div>
+                            <label class="block text-stone-700 font-semibold mb-3 text-sm md:text-base">Status Kehadiran</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <button type="button" class="px-6 py-4 rounded-2xl border-2 border-amber-200 hover:bg-gradient-to-br hover:from-amber-500 hover:to-amber-600 hover:text-white hover:border-transparent transition-all duration-300 font-semibold text-sm md:text-base">
+                                    <i class="fas fa-check-circle mr-2"></i> Hadir
+                                </button>
+                                <button type="button" class="px-6 py-4 rounded-2xl border-2 border-stone-300 hover:bg-stone-700 hover:text-white hover:border-transparent transition-all duration-300 font-semibold text-sm md:text-base">
+                                    <i class="fas fa-times-circle mr-2"></i> Berhalangan
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-stone-700 font-semibold mb-3 text-sm md:text-base">Ucapan & Doa</label>
+                            <textarea rows="4" placeholder="Berikan ucapan dan doa untuk kami..." class="w-full px-6 py-4 rounded-2xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none transition-colors bg-white/50 resize-none text-sm md:text-base"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white py-4 md:py-5 rounded-2xl font-bold transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105 tracking-wider text-sm md:text-base">
+                            <i class="fas fa-paper-plane mr-3"></i> Kirim Konfirmasi
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gift Section -->
+        <section class="py-16 md:py-24 px-4 md:px-6 bg-gradient-to-b from-white to-amber-50/30">
+            <div class="max-w-4xl mx-auto text-center">
+                <div data-aos="fade-up">
+                    <h2 class="text-4xl md:text-6xl font-wedding gradient-text mb-4">Amplop Digital</h2>
+                    <p class="text-stone-600 mb-8 text-sm md:text-base">Tanpa mengurangi rasa hormat, bagi Anda yang ingin memberikan tanda kasih</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mb-12"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 md:gap-8" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="glass rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                        <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <i class="fas fa-university text-2xl md:text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-stone-800 mb-4">Bank BCA</h3>
+                        <div class="bg-stone-100 rounded-2xl p-4 md:p-6 mb-4">
+                            <p class="text-xs md:text-sm text-stone-600 mb-2">Nomor Rekening</p>
+                            <p class="text-xl md:text-2xl font-bold text-stone-800 tracking-wider">1234567890</p>
+                            <p class="text-sm md:text-base text-stone-600 mt-3">a.n. Ghifari</p>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white py-3 md:py-4 rounded-2xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl text-sm md:text-base">
+                            <i class="fas fa-copy mr-2"></i> Salin Nomor Rekening
+                        </button>
+                    </div>
+
+                    <div class="glass rounded-3xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                        <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-red-500 to-red-700 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <i class="fas fa-university text-2xl md:text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-stone-800 mb-4">Bank Mandiri</h3>
+                        <div class="bg-stone-100 rounded-2xl p-4 md:p-6 mb-4">
+                            <p class="text-xs md:text-sm text-stone-600 mb-2">Nomor Rekening</p>
+                            <p class="text-xl md:text-2xl font-bold text-stone-800 tracking-wider">0987654321</p>
+                            <p class="text-sm md:text-base text-stone-600 mt-3">a.n. Angel</p>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-red-500 to-red-700 hover:from-red-600 hover:to-red-800 text-white py-3 md:py-4 rounded-2xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl text-sm md:text-base">
+                            <i class="fas fa-copy mr-2"></i> Salin Nomor Rekening
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Section -->
+        <section class="py-16 md:py-24 px-4 md:px-6 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-amber-900 via-stone-900 to-stone-950">
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-20 left-20 w-96 h-96 bg-amber-400 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-20 right-20 w-96 h-96 bg-amber-500 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto text-center relative z-10" data-aos="fade-up">
+                <div class="glass-dark rounded-3xl md:rounded-[3rem] p-8 md:p-16 shadow-2xl">
+                    <div class="w-20 h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-8"></div>
+                    
+                    <p class="text-amber-200 text-base md:text-lg leading-relaxed mb-8 italic font-light">
+                        "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami ucapkan terima kasih."
+                    </p>
+
+                    <div class="w-20 h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-8"></div>
+
+                    <h3 class="text-4xl md:text-6xl font-wedding text-amber-200 mb-4">Wassalamu'alaikum Wr. Wb.</h3>
+                    
+                    <div class="mt-12">
+                        <p class="text-amber-200/70 text-sm md:text-base mb-2">Kami yang berbahagia,</p>
+                        <p class="text-3xl md:text-4xl font-wedding text-amber-300">Ghifari & Angel</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-white py-12 md:py-16 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-96 h-96 bg-amber-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 px-4">
+            <h2 class="text-4xl md:text-5xl font-wedding text-amber-400 mb-4">Ghifari & Angel</h2>
+            <p class="text-amber-200/50 text-xs tracking-[0.3em] mb-8 uppercase font-light">19 Januari 2026</p>
+            
+            <div class="flex justify-center space-x-6 md:space-x-8 text-xl md:text-2xl mb-8">
+                <a href="#" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-amber-900/30 hover:bg-gradient-to-br hover:from-amber-500 hover:to-amber-700 flex items-center justify-center transition-all duration-300 hover:scale-110 border border-amber-700">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-amber-900/30 hover:bg-gradient-to-br hover:from-green-500 hover:to-green-700 flex items-center justify-center transition-all duration-300 hover:scale-110 border border-amber-700">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-amber-900/30 hover:bg-gradient-to-br hover:from-blue-500 hover:to-blue-700 flex items-center justify-center transition-all duration-300 hover:scale-110 border border-amber-700">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+            
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-700 to-transparent mx-auto mb-6"></div>
+            
+            <p class="text-xs md:text-sm text-amber-200/40 tracking-widest">Made with <i class="fas fa-heart text-amber-500 mx-1 animate-pulse"></i> for Ghifari & Angel</p>
+            <p class="text-[10px] md:text-xs text-amber-200/30 tracking-widest uppercase mt-2">&copy; 2026 Digital Wedding Invitation</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ 
+            duration: 1200, 
+            once: true,
+            offset: 50,
+            easing: 'ease-out-cubic'
+        });
+
+        // Music Control
+        const music = document.getElementById('weddingMusic');
+        const musicBox = document.getElementById('music-box');
+        const btn = document.getElementById('musicControl');
+        const icon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function openInvitation() {
+            document.getElementById('welcome-screen').classList.add('fade-out');
+            document.body.classList.remove('no-scroll');
+            musicBox.classList.remove('hidden');
+            
+            setTimeout(() => {
+                playMusic();
+                AOS.refresh();
+            }, 300);
+        }
+
+        function playMusic() {
+            music.play().then(() => {
+                isPlaying = true;
+                btn.classList.add('animate-spin-slow');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-music');
+            }).catch(error => console.log("Autoplay blocked:", error));
+        }
+
+        btn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                btn.classList.remove('animate-spin-slow');
+                icon.classList.remove('fa-music');
+                icon.classList.add('fa-pause');
+            } else {
+                music.play();
+                btn.classList.add('animate-spin-slow');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-music');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Countdown Timer
+        const weddingDate = new Date('2026-01-19T08:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdown').innerHTML = '<p class="text-2xl md:text-3xl text-amber-300 font-wedding">Hari yang ditunggu telah tiba!</p>';
+            }
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Copy to Clipboard Function
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Salin')) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const accountNumber = this.closest('.glass').querySelector('.tracking-wider').textContent;
+                    navigator.clipboard.writeText(accountNumber).then(() => {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check mr-2"></i> Tersalin!';
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                        }, 2000);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
